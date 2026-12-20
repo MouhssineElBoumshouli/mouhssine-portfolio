@@ -93,6 +93,28 @@ const frenchProjects: Record<string, ProjectCopy> = {
       outcome: "Le Dice a atteint 0,889 sur les 200 images du test officiel FIVES et 0,766 sur les images CHASE_DB1 jamais vues, proche de l’accord de 0,777 entre deux experts humains. La mesure avec les lignes centrales MedSkel a divisé par deux la variation du nombre de branches par rapport à l’amincissement classique (26 % contre 53 %). Ces résultats concernent des images rétiniennes de deux bases de données ; l’application est un prototype de recherche, pas un dispositif médical.",
     },
   },
+  scan2blend: {
+    title: "Scan2Blend",
+    subheading: "Scans 3D de téléphone modifiables dans Blender",
+    summary: "Un CNN trouve les parties d’un vrai scan de téléphone pour les modifier une par une dans Blender.",
+    description: "Un scan de téléphone est une seule peau solide : on tire l’anse et toute la tasse suit. Scan2Blend prend un scan .glb et le transforme en fichier Blender modifiable. Un réseau de neurones convolutif 3D, entraîné uniquement sur des objets générés par ordinateur, propose les parties ; chaque partie bordée par un vrai pli devient un objet Blender séparé, avec sa texture photo et des curseurs pour la remodeler. Développé avec mon camarade Yassine Hamda Benchekroun.",
+    imageAlt: "Scan2Blend découpant une tasse scannée en parties colorées",
+    details: {
+      headings: { motivation: "Question de recherche", built: "Ce que nous avons réalisé", technicalDetails: "Comment ça marche", outcome: "Résultats et limites" },
+      motivation: "Un CNN entraîné uniquement sur des objets générés par ordinateur peut-il trouver les parties d’un vrai scan de téléphone assez bien pour le rendre modifiable dans Blender ? Nous n’avions aucune collection de scans avec les parties déjà marquées, alors nous avons créé nos propres objets d’entraînement.",
+      built: [
+        "Une base de 2 000 objets générés par ordinateur et 5 200 scans simulés, abîmés exprès avec les mêmes problèmes qu’un scan de téléphone.",
+        "Trois CNN entraînés et comparés : un modèle 3D voxel (utilisé dans l’app), un modèle 2D de zéro et un ResNet-18 2D.",
+        "Une application Windows avec installateur (v1.2.0), entièrement hors ligne : on dépose un scan, on voit les parties, on les ouvre dans Blender.",
+      ],
+      technicalDetails: [
+        "Le réseau propose les parties ; un contrôle des plis décide lesquelles deviennent des objets Blender séparés, donc un objet sans pli net reste d’une seule pièce.",
+        "Tout tourne sur l’ordinateur de l’utilisateur, sans carte graphique ; l’app ne va en ligne que pour vérifier sur GitHub s’il y a une nouvelle version.",
+      ],
+      role: "Projet en équipe avec Yassine Hamda Benchekroun. Nous avons créé la base de données, entraîné les réseaux et publié l’app et son installateur.",
+      outcome: "Sur 200 objets de test jamais vus, la reconnaissance des formes atteint 88,7 % contre 45,1 % pour un choix majoritaire, et le recouvrement de l’objet complet 90 % contre 22 % pour la seule surface scannée. Le point faible, ce sont les trous, à 37 %, contre environ 82 % pour les boîtes et les cylindres. Sur de vrais scans, les propositions restent approximatives : les objets simples marchent le mieux, et les pieds fins, petites roues et oreilles sont encore trop difficiles.",
+    },
+  },
   recall: {
     title: "Recall",
     subheading: "Enregistrement, transcription et notes",

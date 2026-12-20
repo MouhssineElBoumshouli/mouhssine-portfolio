@@ -45,7 +45,7 @@ const asPlain = (value) => JSON.parse(JSON.stringify(value))
 
 test("DARE-Bench and AutoStock AI remain the two featured projects", () => {
   assert.deepEqual(asPlain(projects.slice(0, 2).map((project) => project.slug)), ["dare-agent-reliability", "autostock-ai"])
-  assert.equal(projects.length, 6)
+  assert.equal(projects.length, 7)
   assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length)
 })
 
