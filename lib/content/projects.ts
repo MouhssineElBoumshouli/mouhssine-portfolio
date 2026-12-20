@@ -117,6 +117,33 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "scan2blend",
+    title: "Scan2Blend",
+    subheading: "Editable 3D phone scans for Blender",
+    summary: "A CNN finds the parts of a real phone scan so each one can be edited in Blender.",
+    description: "A phone scan is one solid skin: pull the handle and the whole mug follows. Scan2Blend takes a .glb scan and turns it into a Blender file you can edit. A 3D convolutional neural network, trained only on computer-made objects, suggests the parts; each part with a real crease around it becomes its own Blender object, with its photo texture and sliders to reshape it. Built with my classmate Yassine Hamda Benchekroun.",
+    image: "/projects/scan2blend/preview.webp",
+    imageAlt: "Scan2Blend splitting a scanned mug into coloured parts",
+    links: { github: "https://github.com/MouhssineElBoumshouli/Scan2Blend" },
+    technologies: ["Python", "PyTorch", "3D CNN", "Blender", "NumPy", "trimesh", "Open3D"],
+    status: "research",
+    details: {
+      headings: { motivation: "Research question", built: "What we built", technicalDetails: "How it works", outcome: "Results and limits" },
+      motivation: "Can a CNN trained only on computer-made objects find the parts of a real phone scan well enough to make it editable in Blender? We had no collection of phone scans with the parts already marked, so we built our own training objects.",
+      built: [
+        "A dataset of 2,000 computer-made objects and 5,200 simulated scans, damaged on purpose with the same problems a phone scan has.",
+        "Three CNNs trained and compared: a 3D voxel model (used in the app), a 2D model from scratch, and a 2D ResNet-18.",
+        "A Windows app with an installer (v1.2.0) that runs fully offline: drop in a scan, see the parts, open them in Blender.",
+      ],
+      technicalDetails: [
+        "The network proposes parts; a crease check decides which ones become separate Blender objects, so an object without a clear crease stays in one piece.",
+        "Everything runs on your own computer, with no graphics card needed; the app only goes online to check GitHub for a new version.",
+      ],
+      role: "Team project with Yassine Hamda Benchekroun. We built the dataset, trained the networks, and shipped the app and installer.",
+      outcome: "On 200 held-out test objects, shape naming reached 88.7% against 45.1% for a majority guess, and complete-object overlap reached 90% against 22% for the scanned surface alone. The weak spot is holes, at 37%, against about 82% for boxes and cylinders. On real scans the suggestions are rough: simple objects work best, and thin legs, small wheels and ears are too much for it today.",
+    },
+  },
+  {
     slug: "recall",
     title: "Recall",
     subheading: "Recording, transcription, and notes",
